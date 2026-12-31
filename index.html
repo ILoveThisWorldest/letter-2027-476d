@@ -431,9 +431,16 @@ body.night footer{color:#b3a684}
     mBtn.textContent = '♪ 播放中';
     mBtn.classList.add('playing');
   }
-  function attemptStart(){
-    bgm.play().then(setPlaying).catch(function(){ /* 仍被拦截，等待下一次手势 */ });
+  function setBuffering(){
+    mBtn.textContent = '♫ 缓冲中…';     // 真正开始出声时 'playing' 事件会改回"播放中"
   }
+  function attemptStart(){
+    setBuffering();
+    bgm.play().then(setPlaying).catch(function(){ mBtn.textContent = '🎵 音乐'; });
+  }
+  bgm.addEventListener('playing', setPlaying);
+  bgm.addEventListener('waiting', setBuffering);
+  bgm.addEventListener('stalled', setBuffering);
   /* 1) 打开页面即尝试自动播放（桌面浏览器部分环境下会成功） */
   attemptStart();
 
