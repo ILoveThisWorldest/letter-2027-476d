@@ -174,7 +174,7 @@ body.night footer{color:#b3a684}
 </head>
 <body>
 <!-- 音频放在最前面：浏览器按文档顺序抓取，让音乐优先占满带宽、最快开播 -->
-<audio id="bgm" src="music/song.m4a" loop preload="auto" fetchpriority="high"></audio>
+<audio id="bgm" src="music/song.m4a" loop preload="metadata" fetchpriority="high"></audio>
 <div id="bgLayer"><div class="bg bg-warm"></div><div class="bg bg-night"></div></div>
 <canvas id="stars"></canvas>
 <canvas id="fx"></canvas>
