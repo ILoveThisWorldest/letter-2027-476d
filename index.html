@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5ead3">
+<title>给 Vexxia 的一封信</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💌</text></svg>">
+<style>
+:root{
+  --paper:#fdf9ee; --paper-2:#fbf3e0;
+  --ink:#3d352b; --ink-soft:#7a6c58;
+  --gold:#c19a3f; --gold-deep:#a67c2e; --gold-light:#e6c877;
+  --warm1:#f7edd6; --warm2:#ead9b4;
+  --night1:#0b1226; --night2:#151f40; --night3:#233057;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:'Kaiti SC','STKaiti','KaiTi','楷体','KaiTi_GB2312',serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- 背景层（暖色 / 夜空 交叉渐变） ---------- */
+#bgLayer{position:fixed;inset:0;z-index:-2}
+#bgLayer .bg{position:absolute;inset:0;transition:opacity 2.5s ease}
+.bg-warm{opacity:1;background:
+  radial-gradient(1100px 700px at 50% -8%, #fbf4e2, #f3e7c8 55%, #e9d8b0)}
+.bg-night{opacity:0;background:
+  radial-gradient(900px 600px at 50% -10%, #1a2450, transparent 70%),
+  linear-gradient(180deg,#0b1226 0%,#141d3f 55%,#1d2a52 100%)}
+body.night .bg-night{opacity:1}
+body.night .bg-warm{opacity:0}
+/* 星星画布 */
+#stars{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 2.5s ease;pointer-events:none}
+body.night #stars{opacity:1}
+/* 烟花画布 */
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;gap:10px;
+  background:rgba(250,243,226,.78);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(193,154,63,.35);
+  transition:background .6s,border-color .6s;
+}
+.topbar .label{font-size:14px;color:var(--ink-soft);letter-spacing:1px}
+.countdown{
+  border:1px solid var(--gold);border-radius:999px;
+  padding:6px 14px;text-align:center;white-space:nowrap;
+  background:rgba(255,252,240,.75);
+  box-shadow:0 1px 4px rgba(150,115,40,.12);
+}
+.cd-label{display:block;font-size:10px;letter-spacing:2px;color:var(--ink-soft);line-height:1.3}
+.cd-time{display:block;font-size:15px;font-weight:700;color:var(--gold-deep);
+  font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.3}
+body.night .topbar{background:rgba(11,17,38,.55);border-bottom-color:rgba(255,217,122,.25)}
+body.night .topbar .label{color:#cfc4a8}
+body.night .countdown{background:rgba(20,26,54,.7);border-color:rgba(255,217,122,.5)}
+body.night .cd-label{color:#cfc4a8}
+body.night .cd-time{color:#ffd97a}
+/* ---------- 信纸 ---------- */
+.page{position:relative;z-index:2;animation:fadein 1.4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.letter{
+  max-width:700px;margin:30px auto 6px;padding:40px 32px 34px;
+  background-image:
+    repeating-linear-gradient(transparent,transparent 32px, rgba(193,154,63,.09) 32px, rgba(193,154,63,.09) 33px),
+    linear-gradient(180deg,#fffdf6,#fdf8ec 60%,#fbf3e0);
+  border:1px solid #e9ddbf;border-radius:8px;
+  box-shadow:0 2px 6px rgba(93,74,40,.08),0 14px 38px rgba(93,74,40,.16);
+}
+.letter-top{text-align:center;color:var(--gold);font-size:12px;letter-spacing:5px;margin-bottom:14px}
+.letter-head{font-size:23px;font-weight:700;letter-spacing:1px;margin:0 0 18px;min-height:1.5em}
+.letter p{
+  margin:0 0 14px;text-indent:2em;
+  font-size:17.5px;line-height:33px;color:#463d2f;
+}
+.orn{text-align:center;color:var(--gold);letter-spacing:10px;font-size:13px;margin:22px 0;text-indent:0}
+.letter-sign{margin-top:30px;text-align:right;line-height:1.95;min-height:1.5em}
+.sign-name{font-size:19px;font-weight:700}
+.sign-date{font-size:14px;color:var(--ink-soft)}
+.typing::after{content:'▍';color:var(--gold);margin-left:2px;animation:blink .9s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+/* ---------- 回忆画廊 ---------- */
+.gallery{max-width:760px;margin:44px auto 70px;padding:0 12px}
+.gal-title{text-align:center;font-size:22px;color:var(--gold-deep);letter-spacing:3px;margin:0 0 8px;font-weight:700}
+.gal-sub{text-align:center;font-size:13px;color:var(--ink-soft);letter-spacing:2px;margin:0 0 26px}
+.pol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px}
+.pol{margin:0}
+.pol .frame{
+  position:relative;background:#fffdf6;padding:9px 9px 20px;
+  border:1px solid #e8dcbf;border-radius:2px;
+  box-shadow:0 3px 10px rgba(93,74,40,.16);
+  transition:transform .28s ease,box-shadow .28s ease;
+  cursor:pointer;
+}
+.pol .frame::before{
+  content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:72px;height:19px;background:rgba(222,207,166,.6);
+  box-shadow:0 1px 2px rgba(0,0,0,.08);border-radius:1px;
+}
+.pol:nth-child(3n+1) .frame{transform:rotate(-2.1deg)}
+.pol:nth-child(3n+2) .frame{transform:rotate(1.7deg)}
+.pol:nth-child(3n) .frame{transform:rotate(-1deg)}
+.pol:nth-child(4n) .frame{transform:rotate(2.2deg)}
+.pol .frame:hover{transform:rotate(0) scale(1.03);box-shadow:0 8px 22px rgba(93,74,40,.26);z-index:2}
+.pol img{width:100%;display:block;border-radius:1px;aspect-ratio:3/4;object-fit:cover;background:#efe7d2}
+/* ---------- 音乐按钮 ---------- */
+.music-btn{
+  position:fixed;right:16px;bottom:22px;z-index:50;
+  display:flex;align-items:center;gap:7px;
+  padding:11px 18px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:14px;letter-spacing:1px;
+  color:var(--gold-deep);
+  background:linear-gradient(180deg,#fdf9ee,#f1e5c5);
+  border:1px solid var(--gold);
+  box-shadow:0 4px 14px rgba(93,74,40,.28);
+  transition:transform .2s;
+}
+.music-btn:active{transform:scale(.96)}
+.music-btn.playing{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 14px rgba(93,74,40,.28)}50%{box-shadow:0 4px 20px rgba(193,154,63,.6)}}
+/* ---------- 新年覆盖层 ---------- */
+.ny-overlay{
+  position:fixed;inset:0;z-index:45;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 1.2s ease;
+}
+.ny-overlay.show{opacity:1}
+.ny-main{
+  font-size:clamp(34px,9vw,64px);font-weight:700;letter-spacing:8px;
+  color:#ffd97a;
+  text-shadow:0 0 26px rgba(255,190,80,.55),0 2px 8px rgba(0,0,0,.4);
+}
+.ny-sub{margin-top:16px;color:#e6dab4;font-size:15px;letter-spacing:4px}
+/* ---------- 大图灯箱 ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(10,12,20,.93);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lb-img{max-width:92vw;max-height:86vh;border-radius:3px;box-shadow:0 12px 44px rgba(0,0,0,.55)}
+.lb-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;
+  font-size:30px;cursor:pointer;font-family:inherit;line-height:1;opacity:.85}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;
+  color:#fff;font-size:40px;cursor:pointer;font-family:inherit;opacity:.7;padding:12px}
+.lb-prev{left:6px}.lb-next{right:6px}
+.lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;
+  color:#cfc6b4;font-size:13px;letter-spacing:3px}
+/* ---------- 页脚 ---------- */
+footer{position:relative;z-index:2;text-align:center;padding:6px 0 34px;color:var(--ink-soft);font-size:13px;letter-spacing:2px}
+body.night footer{color:#b3a684}
+/* ---------- 响应式 ---------- */
+@media (max-width:520px){
+  .dl-date{display:none}
+  .topbar{padding:10px 14px}
+  .letter{margin:20px auto 4px;padding:28px 20px 26px}
+  .letter p{font-size:16.5px}
+  .pol-grid{gap:22px 13px}
+  .gallery{margin:36px auto 56px}
+}
+@media (min-width:640px){
+  .pol-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:960px){
+  .pol-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="bgLayer"><div class="bg bg-warm"></div><div class="bg bg-night"></div></div>
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+
+<header class="topbar">
+  <span class="label"><span class="dl-date">2026.12.31 · </span>给 Vexxia 的信</span>
+  <div class="countdown">
+    <span class="cd-label" id="cdLabel">距 2027 年</span>
+    <span class="cd-time" id="cdTime">--:--:--</span>
+  </div>
+</header>
+
+<div class="page">
+  <main class="letter">
+    <div class="letter-top">✦ ✦ ✦</div>
+    <div class="letter-head" id="head">Vexxia：</div>
+<p>好久不见，Vexxia，或者说，昭野</p>
+<p>是真的好久不见了，上次给你写这般长篇大论还在五月底，转眼间已经12月底了，也不知道你在南京想我没有，我不在你身边的日子好不好过。总之我是很想你的，虽然每天很忙有时候很累，但是还是觉得有事情跟你分享，不求回应的那种。</p>
+<p>其实这篇文章你早该见到了，理应是一周年的时候我提醒你看邮箱，然后你会惊喜地在邮箱里发现这篇文章，然后给我发一个幸福的表情包，让我感觉很开心，因为我让你开心了。但是因为各种事情也因为我贪玩以及一大堆各种各样的情绪搞的我自己也心浮气躁，总是沉不下气、静不下心来给你写这些话语，所以就搁置到这个时候我才开始动笔，对不起你。倒也是说真的，我们好久不谈心了，当然这绝非我故意为之，而是每每想要与你谈心就会觉得这太耗时间，我们本就忙碌，既要顾好自己的生活，还要维持周遭的以及互联网上的愈多的人际关系，在手机上聊天框里、两个人同时有时间高强度在线、花上一两个小时来谈心，还真是痴心妄想。所以我思来想去，还是用我们两个人都熟悉的方式，用一种看上去很oldschool、却很对我两人胃口的方式来诉说我们所想。我还当云仪，你还当Vexxia。</p>
+<p>我想更多的用“我”的口吻来讲述一些我的思考。进入大学以后我接触了很多新的事，又同时保留着很多高中时的旧的习惯，这些习惯我觉得有的是很好的，也有的是在大学不适用的，这都很正常，可我有时候会听到有人对于我的也好别人的也好一些习惯很鄙夷地说：“战争已经结束了”，就好像是进入了大学之后就理所当然的要把从前的生活全部翻篇，不应该做笔记、不应该上课认真听、就该或就要打游戏等等，一切都应该做“符合大学生身份”的事。可我想知道，这些事情难道是对的吗？难道代表着成熟吗？答案肯定是否定的，这你肯定会认可我。我们本就处在新旧交替的时代洪流里，有新的信息接收、也允许老版本的残留还没有被彻底迭代，明明才是合理的面对这类事情的态度吧。我也常常思考有关网络信息的问题。就和人们发朋友圈的心理一般，互联网传递出来的也人们精心粉饰一番、只展示好的一面的内容，这些内容再被看的人粉饰一番传播开来，越传越广的结果是莫名其妙地从一种奇怪的stereotype变成仿佛正确的价值观，就比如最近很火的宫百万事件和华为职场霸凌等事情一样，无数人各执己见，有人支持也有人反对，在这个过程中，这些人的观点自始至终都是一面之词，最终还是会被事情全貌的一点点被揭露而打破。我认为互联网本质上就是一个现代版的北宋的勾栏，唱戏的、斗鸡的、斗蛐蛐的、以及一堆看戏的和无所事事的乌合之众们在里边搅合着全局，听风是雨、狗仗人势。我一直希望能多留存点包容在，在“赛博看斗蛐蛐”的时候偶尔能见到几个正常人在里面还是挺欣慰的，当然再讲这个话题就太宏大了，我的阅历也就到这了。</p>
+<div class="orn">✦ ✦ ✦</div>
+<p>以及一些我想对你说的话：Vexxia，还有可能不到5分钟就要进入新的一年了，2026年是整整一年都有你陪着我的一年，我们在一起度过了人生中最最重要、变化最大的的一年，上半年我们几乎天天在一块，学习、玩、有时还闹点小矛盾，但我敢保证如果没有你陪着我，我最后绝对考不到这个分数，我跟朋友们都是这么说的：没有你我还不知道在哪里低就呢。明明还记得某一天晚上你说你不喜欢异地恋，我也说我不喜欢，但我还有半句话没说：“和你除外”，我真的觉得我俩的相处很舒服，没有网络上那么多花里胡哨的东西，就是很简单，有空的时候就聚，不在一块的时候又能各自料理好自己的生活，就像老夫老妻一样，幸福而且平淡，但脑海中一直念想着对方，就很舒服呀。唯一有点不开心的是每每知道谁与谁谈恋爱了之后在祝福之余也会想到你，一是想与你分享这份祝福，二是我真的想你了……</p>
+<p>你看完这些文字的时候应该已经新年了吧，有没有收到我给你发的新年祝福？快去回应我吧</p>
+<p>亲爱的，昨天是2026年的最后一天啦，和这一年所有遗憾好好道个别吧，2027年开始啦，祝你新的一年顺顺利利，平平安安，自在欢喜，此刻，来年，都幸福。</p>
+    <div class="letter-sign">
+      <div class="sign-name" id="signName">yours 云仪</div>
+      <div class="sign-date" id="signDate">2026.12.31</div>
+    </div>
+  </main>
+
+  <section class="gallery">
+    <h2 class="gal-title">✦ 我们的 2026 ✦</h2>
+    <p class="gal-sub">每一张，都是这一年</p>
+    <div class="pol-grid">
+      <figure class="pol"><div class="frame"><img src="images/p01.jpg" loading="lazy" alt="我们的 2026 · 第 1 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p02.jpg" loading="lazy" alt="我们的 2026 · 第 2 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p03.jpg" loading="lazy" alt="我们的 2026 · 第 3 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p04.jpg" loading="lazy" alt="我们的 2026 · 第 4 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p05.jpg" loading="lazy" alt="我们的 2026 · 第 5 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p06.jpg" loading="lazy" alt="我们的 2026 · 第 6 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p07.jpg" loading="lazy" alt="我们的 2026 · 第 7 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p08.jpg" loading="lazy" alt="我们的 2026 · 第 8 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p09.jpg" loading="lazy" alt="我们的 2026 · 第 9 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p10.jpg" loading="lazy" alt="我们的 2026 · 第 10 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p11.jpg" loading="lazy" alt="我们的 2026 · 第 11 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p12.jpg" loading="lazy" alt="我们的 2026 · 第 12 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p13.jpg" loading="lazy" alt="我们的 2026 · 第 13 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p14.jpg" loading="lazy" alt="我们的 2026 · 第 14 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p15.jpg" loading="lazy" alt="我们的 2026 · 第 15 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p16.jpg" loading="lazy" alt="我们的 2026 · 第 16 张"></div></figure>
+      <figure class="pol"><div class="frame"><img src="images/p17.jpg" loading="lazy" alt="我们的 2026 · 第 17 张"></div></figure>
+    </div>
+  </section>
+</div>
+
+<footer>云仪 · 2026.12.31</footer>
+
+<button class="music-btn" id="musicBtn">🎵 开启音乐</button>
+
+<div class="ny-overlay" id="nyOverlay">
+  <div class="ny-main">2027 新年快乐</div>
+  <div class="ny-sub">yours 云仪 ✦</div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <img class="lb-img" id="lbImg" alt="我们的 2026">
+  <button class="lb-nav lb-next" id="lbNext">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<audio id="bgm" src="music/song.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  var LETTER = {"head": "Vexxia：", "signName": "yours 云仪", "signDate": "2026.12.31"};
+
+  /* ---------- 倒计时（目标：2027-01-01 00:00:00 北京时间） ---------- */
+  var params = new URLSearchParams(location.search);
+  var target = Date.parse('2027-01-01T00:00:00+08:00');
+  if (params.get('preview') === '5') target = Date.now() + 5000;      // 预览：5 秒后跨年
+  if (params.get('preview') === 'm') target = Date.now() - 1000;      // 预览：直接进入新年模式
+  var cdLabel = document.getElementById('cdLabel');
+  var cdTime = document.getElementById('cdTime');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff > 0){
+      var s = Math.floor(diff / 1000);
+      cdTime.textContent = pad(Math.floor(s/3600)) + ':' + pad(Math.floor(s/60)%60) + ':' + pad(s%60);
+    } else {
+      clearInterval(timer);
+      cdLabel.textContent = '2027';
+      cdTime.textContent = '新年快乐 ✨';
+      midnight();
+    }
+  }
+  /* 注意：不要在这里立即调用 tick()。
+     若页面在 0 点后打开（或预览模式），tick 会立刻触发 midnight()，
+     而此刻脚本尚未执行到下方烟花引擎的变量初始化，初始化会覆盖
+     fireworksRun 设置的 fxRunning=true，导致烟花永远不发射。 */
+  var timer = setInterval(tick, 300);
+
+  /* ---------- 跨年时刻 ---------- */
+  var midnightFired = false;
+  function midnight(){
+    if (midnightFired) return;
+    midnightFired = true;
+    var past = Date.now() > target + 2000;          // 打开时已过 0 点 → 简短烟花
+    document.body.classList.add('night');
+    document.getElementById('nyOverlay').classList.add('show');
+    fireworksRun(past ? 14000 : 26000);
+    setTimeout(function(){ document.getElementById('nyOverlay').classList.remove('show'); }, 9500);
+    setTimeout(function(){ document.body.classList.remove('night'); }, past ? 18000 : 31000);
+  }
+
+  /* ---------- 星星 ---------- */
+  var stCanvas = document.getElementById('stars'), st = stCanvas.getContext('2d');
+  var stW = 0, stH = 0, stars = [];
+  function stResize(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    stW = innerWidth; stH = innerHeight;
+    stCanvas.width = stW * d; stCanvas.height = stH * d;
+    st.setTransform(d, 0, 0, d, 0, 0);
+    stars = [];
+    var n = Math.floor(stW * stH / 14000);
+    for (var i = 0; i < n; i++)
+      stars.push({x: Math.random()*stW, y: Math.random()*stH*0.9,
+                  r: Math.random()*1.4+0.4, ph: Math.random()*6.28, sp: 0.4+Math.random()*1.2});
+  }
+  addEventListener('resize', stResize); stResize();
+  function stTick(t){
+    if (!document.body.classList.contains('night')) return;
+    st.clearRect(0, 0, stW, stH);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      var a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t/1000*s.sp + s.ph));
+      st.globalAlpha = a;
+      st.beginPath(); st.arc(s.x, s.y, s.r, 0, 7); st.fillStyle = '#f4ecd4'; st.fill();
+    }
+    st.globalAlpha = 1;
+  }
+
+  /* ---------- 烟花 ---------- */
+  var fxCanvas = document.getElementById('fx'), fx = fxCanvas.getContext('2d');
+  var fxW = 0, fxH = 0, parts = [], rockets = [];
+  var fxRunning = false, fxStopAt = 0, lastLaunch = 0, nextGap = 300;
+  var COLORS = ['#ffd97a','#ffb84d','#ff9e2c','#ff6f61','#fff3c4','#f2a6b4','#ff8f6b'];
+  function fxResize(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = innerWidth; fxH = innerHeight;
+    fxCanvas.width = fxW * d; fxCanvas.height = fxH * d;
+    fx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', fxResize); fxResize();
+  function explode(x, y){
+    var n = 70 + ((Math.random()*60)|0);
+    var c1 = COLORS[(Math.random()*COLORS.length)|0];
+    var c2 = COLORS[(Math.random()*COLORS.length)|0];
+    for (var i = 0; i < n; i++){
+      var a = Math.random()*Math.PI*2, sp = 1.2 + Math.random()*4.8;
+      parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+                  life:1, dec:0.007+Math.random()*0.013,
+                  c:Math.random()<0.5?c1:c2, r:0.8+Math.random()*2, flash:false});
+    }
+    parts.push({x:x, y:y, vx:0, vy:0, life:0.22, dec:0.035, c:'#fff8e1', r:5+Math.random()*4, flash:true});
+  }
+  function launchRocket(){
+    var g = fxH * 0.00024;                                    // 重力
+    var ty = fxH * (0.15 + Math.random()*0.30);               // 预定爆点高度
+    var vy0 = Math.sqrt(2 * g * (fxH + 8 - ty)) * (1 + Math.random()*0.18); // 保证能飞到
+    rockets.push({x: fxW*(0.12+Math.random()*0.76), y: fxH+8,
+                  vy: -vy0, ty: ty, g: g});
+  }
+  function fireworksRun(ms){ fxRunning = true; fxStopAt = performance.now() + ms; lastLaunch = 0; nextGap = 250; }
+  var lastFxT = 0;
+  function fxTick(now){
+    /* 帧率无关的物理：f = 相对 60fps 的帧间隔倍数（真机掉帧、后台节流都不影响烟花速度） */
+    var f = lastFxT ? Math.min(3, Math.max(0.25, (now - lastFxT) / 16.7)) : 1;
+    lastFxT = now;
+    fx.clearRect(0, 0, fxW, fxH);
+    if (fxRunning && now < fxStopAt && now - lastLaunch > nextGap){
+      if (window.__fxDebug) window.__fxDebug.launches++;
+      launchRocket();
+      if (Math.random() < 0.4) launchRocket();
+      lastLaunch = now; nextGap = 320 + Math.random()*560;
+    }
+    fx.globalCompositeOperation = 'lighter';
+    var i, r, p;
+    for (i = rockets.length-1; i >= 0; i--){
+      r = rockets[i]; r.y += r.vy * f; r.vy += r.g * f;
+      fx.beginPath(); fx.arc(r.x, r.y, 2.2, 0, 7); fx.fillStyle = 'rgba(255,214,130,0.95)'; fx.fill();
+      if (r.y <= r.ty){ rockets.splice(i,1); explode(r.x, r.y); }
+    }
+    for (i = parts.length-1; i >= 0; i--){
+      p = parts[i]; p.life -= p.dec * f;
+      if (p.life <= 0){ parts.splice(i,1); continue; }
+      if (!p.flash){ p.vx *= Math.pow(0.984, f); p.vy += 0.05 * f; p.x += p.vx * f; p.y += p.vy * f; }
+      fx.globalAlpha = Math.max(0, p.life);
+      fx.beginPath();
+      fx.arc(p.x, p.y, p.r * (p.flash ? 1 : Math.min(1, p.life+0.4)), 0, 7);
+      fx.fillStyle = p.c; fx.fill();
+    }
+    fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------- 主循环 ---------- */
+  function loop(t){ fxTick(t); stTick(t); if (window.__fxDebug) window.__fxDebug.frames++; requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  /* ---------- 打字机 ---------- */
+  function type(el, text, speed){
+    el.textContent = '';
+    el.classList.add('typing');
+    var i = 0;
+    (function step(){
+      if (i <= text.length){
+        el.textContent = text.slice(0, i); i++;
+        var ch = text[i-2];
+        var pause = ch && /[，。：、…—！？,.!?]/.test(ch) ? 140 : 0;
+        setTimeout(step, speed + pause);
+      } else {
+        el.classList.remove('typing');
+      }
+    })();
+  }
+  var headEl = document.getElementById('head');
+  var signNameEl = document.getElementById('signName');
+  var signDateEl = document.getElementById('signDate');
+  var signTyped = false;
+  window.addEventListener('load', function(){
+    setTimeout(function(){ type(headEl, LETTER.head, 85); }, 550);
+  });
+  function typeSign(){
+    if (signTyped) return;
+    signTyped = true;
+    type(signNameEl, LETTER.signName, 75);
+    setTimeout(function(){ type(signDateEl, LETTER.signDate, 60); }, LETTER.signName.length * 75 + 400);
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { typeSign(); io.disconnect(); } });
+    }, {threshold: 0.5});
+    io.observe(signNameEl);
+  } else {
+    setTimeout(typeSign, 2500);
+  }
+
+  /* ---------- 音乐 ---------- */
+  var bgm = document.getElementById('bgm');
+  var mBtn = document.getElementById('musicBtn');
+  var mState = 'idle';
+  mBtn.addEventListener('click', function(){
+    if (mState === 'playing'){
+      bgm.pause(); mState = 'paused';
+      mBtn.textContent = '⏸ 已暂停'; mBtn.classList.remove('playing');
+    } else {
+      bgm.play().then(function(){
+        mState = 'playing';
+        mBtn.textContent = '♪ 播放中'; mBtn.classList.add('playing');
+      }).catch(function(){
+        mBtn.textContent = '🎵 再点一次试试';
+      });
+    }
+  });
+
+  /* ---------- 照片灯箱 ---------- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.pol img'));
+  var lbIndex = 0;
+  function openLb(i){
+    lbIndex = i;
+    lbImg.src = imgs[i].src;
+    lbCount.textContent = (i+1) + ' / ' + imgs.length;
+    lb.classList.add('open');
+  }
+  function closeLb(){ lb.classList.remove('open'); }
+  imgs.forEach(function(im, i){
+    im.addEventListener('click', function(e){ e.stopPropagation(); openLb(i); });
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(e){
+    e.stopPropagation(); openLb((lbIndex - 1 + imgs.length) % imgs.length);
+  });
+  document.getElementById('lbNext').addEventListener('click', function(e){
+    e.stopPropagation(); openLb((lbIndex + 1) % imgs.length);
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+
+  /* ---------- 调试接口（供自动化测试使用，不影响正常浏览） ---------- */
+  window.__fxDebug = {
+    getParts: function(){ return parts.length; },
+    getRockets: function(){ return rockets.length; },
+    run: fireworksRun,
+    step: fxTick,
+    frames: 0,
+    launches: 0,
+    getState: function(){
+      return { run: fxRunning, stopAt: fxStopAt, last: lastLaunch, gap: nextGap,
+               now: performance.now(), t: fxW + 'x' + fxH };
+    }
+  };
+})();
+</script>
+</body>
+</html>
