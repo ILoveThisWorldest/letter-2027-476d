@@ -230,7 +230,7 @@ body.night footer{color:#b3a684}
 
 <footer>云仪 · 2026.12.31</footer>
 
-<button class="music-btn" id="musicBtn">🎵 开启音乐</button>
+<button class="music-btn" id="musicBtn">🎵 音乐</button>
 
 <div class="ny-overlay" id="nyOverlay">
   <div class="ny-main">2027 新年快乐</div>
@@ -425,18 +425,32 @@ body.night footer{color:#b3a684}
   /* ---------- 音乐 ---------- */
   var bgm = document.getElementById('bgm');
   var mBtn = document.getElementById('musicBtn');
-  var mState = 'idle';
+  var mState = 'idle';   // idle | playing | paused
+  function setPlaying(){
+    mState = 'playing';
+    mBtn.textContent = '♪ 播放中';
+    mBtn.classList.add('playing');
+  }
+  function attemptStart(){
+    bgm.play().then(setPlaying).catch(function(){ /* 仍被拦截，等待下一次手势 */ });
+  }
+  /* 1) 打开页面即尝试自动播放（桌面浏览器部分环境下会成功） */
+  attemptStart();
+  /* 2) 被拦截时：她第一次触碰/滑动页面（读信必然发生）的瞬间自动响起 */
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function h(e){
+      if (mState !== 'idle') return;                    // 已在播放或她主动暂停过 → 不打扰
+      if (e.target && e.target.closest && e.target.closest('#musicBtn')) return; // 按钮自己处理
+      attemptStart();
+    }, { passive: true });
+  });
+  /* 按钮：播放中点击可暂停/继续 */
   mBtn.addEventListener('click', function(){
     if (mState === 'playing'){
       bgm.pause(); mState = 'paused';
       mBtn.textContent = '⏸ 已暂停'; mBtn.classList.remove('playing');
     } else {
-      bgm.play().then(function(){
-        mState = 'playing';
-        mBtn.textContent = '♪ 播放中'; mBtn.classList.add('playing');
-      }).catch(function(){
-        mBtn.textContent = '🎵 再点一次试试';
-      });
+      attemptStart();
     }
   });
 
